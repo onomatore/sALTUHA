@@ -1,0 +1,483 @@
+from pathlib import Path
+
+html = r'''<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CyberDev — учебный стенд</title>
+<style>
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+        margin: 0;
+        font-family: Arial, Helvetica, sans-serif;
+        background: #0b1120;
+        color: #e5e7eb;
+        line-height: 1.6;
+    }
+    header {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        background: #111827;
+        border-bottom: 1px solid #263244;
+    }
+    nav {
+        max-width: 1100px;
+        margin: auto;
+        padding: 16px 22px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+    .logo {
+        font-size: 22px;
+        font-weight: 800;
+        color: #60a5fa;
+        letter-spacing: 1px;
+    }
+    nav a {
+        color: #cbd5e1;
+        text-decoration: none;
+        margin-left: 22px;
+        font-size: 14px;
+    }
+    nav a:hover { color: #60a5fa; }
+
+    .hero {
+        max-width: 1100px;
+        margin: auto;
+        padding: 90px 22px 70px;
+        display: grid;
+        grid-template-columns: 1.3fr .7fr;
+        gap: 40px;
+        align-items: center;
+    }
+    .badge {
+        display: inline-block;
+        padding: 5px 10px;
+        border: 1px solid #334155;
+        border-radius: 20px;
+        color: #93c5fd;
+        font-size: 12px;
+        margin-bottom: 15px;
+    }
+    h1 {
+        font-size: 48px;
+        line-height: 1.1;
+        margin: 0 0 20px;
+    }
+    h2 {
+        font-size: 30px;
+        margin-top: 0;
+    }
+    .hero p { color: #94a3b8; max-width: 650px; }
+    .hero-card, .card, .demo {
+        background: #111827;
+        border: 1px solid #263244;
+        border-radius: 14px;
+    }
+    .hero-card {
+        padding: 28px;
+    }
+    .hero-card strong {
+        display: block;
+        font-size: 36px;
+        color: #60a5fa;
+    }
+
+    section {
+        max-width: 1100px;
+        margin: auto;
+        padding: 65px 22px;
+    }
+    .section-intro {
+        color: #94a3b8;
+        max-width: 750px;
+        margin-bottom: 28px;
+    }
+    .grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+    }
+    .card {
+        padding: 24px;
+    }
+    .card h3 { margin-top: 0; color: #dbeafe; }
+    .card p { color: #94a3b8; }
+
+    .personal-data {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+    }
+    .data-item {
+        background: #0b1220;
+        border: 1px solid #263244;
+        padding: 15px;
+        border-radius: 9px;
+    }
+    .data-item span {
+        display: block;
+        color: #64748b;
+        font-size: 12px;
+    }
+
+    .demo {
+        margin-bottom: 20px;
+        overflow: hidden;
+    }
+    .demo-header {
+        padding: 18px 22px;
+        border-bottom: 1px solid #263244;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+    .demo-header h3 { margin: 0; }
+    .tag {
+        font-size: 11px;
+        padding: 4px 8px;
+        border-radius: 5px;
+        background: #1e293b;
+        color: #93c5fd;
+    }
+    .demo-body { padding: 22px; }
+    label {
+        display: block;
+        color: #cbd5e1;
+        font-size: 14px;
+        margin-bottom: 7px;
+    }
+    input, textarea, select {
+        width: 100%;
+        padding: 11px 12px;
+        border: 1px solid #334155;
+        border-radius: 7px;
+        background: #0b1220;
+        color: #e5e7eb;
+        outline: none;
+    }
+    textarea { min-height: 90px; resize: vertical; }
+    input:focus, textarea:focus, select:focus { border-color: #60a5fa; }
+    button {
+        margin-top: 12px;
+        padding: 10px 16px;
+        border: 0;
+        border-radius: 7px;
+        background: #2563eb;
+        color: white;
+        cursor: pointer;
+        font-weight: 600;
+    }
+    button:hover { background: #1d4ed8; }
+
+    .result {
+        display: none;
+        margin-top: 16px;
+        padding: 16px;
+        border-radius: 8px;
+        background: #0b1220;
+        border-left: 4px solid #f59e0b;
+    }
+    .result.visible { display: block; }
+    .result-title {
+        font-weight: 700;
+        margin-bottom: 6px;
+        color: #fbbf24;
+    }
+    .result p { margin: 4px 0; color: #cbd5e1; }
+    .safe {
+        border-left-color: #22c55e;
+    }
+    .safe .result-title { color: #4ade80; }
+
+    .notice {
+        padding: 20px;
+        background: #0f172a;
+        border: 1px solid #334155;
+        border-radius: 10px;
+        color: #cbd5e1;
+    }
+    footer {
+        border-top: 1px solid #263244;
+        text-align: center;
+        color: #64748b;
+        padding: 30px 20px;
+        font-size: 13px;
+    }
+    code {
+        background: #020617;
+        padding: 2px 5px;
+        border-radius: 4px;
+        color: #93c5fd;
+    }
+
+    @media (max-width: 800px) {
+        .hero { grid-template-columns: 1fr; }
+        .grid { grid-template-columns: 1fr; }
+        .personal-data { grid-template-columns: 1fr; }
+        nav { flex-direction: column; gap: 10px; }
+        nav a { margin: 0 7px; }
+        h1 { font-size: 38px; }
+    }
+</style>
+</head>
+<body>
+
+<header>
+    <nav>
+        <div class="logo">CYBERDEV</div>
+        <div>
+            <a href="#about">О компании</a>
+            <a href="#services">Услуги</a>
+            <a href="#data">Данные</a>
+            <a href="#security">Безопасность</a>
+        </div>
+    </nav>
+</header>
+
+<main>
+    <section class="hero" id="about">
+        <div>
+            <div class="badge">Учебный демонстрационный стенд</div>
+            <h1>Цифровые решения для бизнеса</h1>
+            <p>
+                CyberDev — вымышленная IT-компания, занимающаяся разработкой
+                веб-сайтов, программных решений и техническим сопровождением.
+                Данная страница создана исключительно для учебной демонстрации
+                угроз информационной безопасности.
+            </p>
+            <a href="#security"><button>Перейти к демонстрации</button></a>
+        </div>
+        <div class="hero-card">
+            <strong>3</strong>
+            моделируемые угрозы
+            <p>XSS · IDOR · Directory Traversal</p>
+        </div>
+    </section>
+
+    <section id="services">
+        <h2>Наши услуги</h2>
+        <p class="section-intro">
+            CyberDev предоставляет условный набор услуг. Компания и все сведения
+            на сайте являются вымышленными.
+        </p>
+        <div class="grid">
+            <div class="card">
+                <h3>Веб-разработка</h3>
+                <p>Создание сайтов и веб-приложений под задачи организации.</p>
+            </div>
+            <div class="card">
+                <h3>IT-консалтинг</h3>
+                <p>Анализ существующей инфраструктуры и подготовка технических решений.</p>
+            </div>
+            <div class="card">
+                <h3>Поддержка</h3>
+                <p>Сопровождение программного обеспечения и информационных систем.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="data">
+        <h2>Демонстрационные конфиденциальные данные</h2>
+        <p class="section-intro">
+            Для выполнения учебного задания используются сведения, относящиеся
+            к категории конфиденциальных. Все значения вымышлены.
+        </p>
+
+        <div class="personal-data">
+            <div class="data-item"><span>ФИО</span>Иван Петров</div>
+            <div class="data-item"><span>Должность</span>Web-разработчик</div>
+            <div class="data-item"><span>Табельный номер</span>CD-001</div>
+            <div class="data-item"><span>Телефон</span>+7 900 000-00-01</div>
+            <div class="data-item"><span>E-mail</span>ivan@cyberdev.local</div>
+            <div class="data-item"><span>Адрес</span>г. Москва, ул. Учебная, д. 10</div>
+            <div class="data-item"><span>Заработная плата</span>85 000 руб.</div>
+            <div class="data-item"><span>Статус</span>Активный сотрудник</div>
+        </div>
+
+        <br>
+
+        <div class="notice">
+            <strong>Обработка персональных данных</strong><br>
+            Реальная обработка, хранение и передача персональных данных в данном
+            приложении не реализованы. Все представленные сведения являются
+            вымышленными и используются исключительно в учебных целях.
+        </div>
+    </section>
+
+    <section id="security">
+        <h2>Демонстрация угроз безопасности</h2>
+        <p class="section-intro">
+            Ниже представлены безопасные эмуляции трёх угроз. Стенд не выполняет
+            введённый JavaScript, не обращается к произвольным файлам и не
+            предоставляет реальный доступ к чужим данным.
+        </p>
+
+        <!-- XSS -->
+        <div class="demo">
+            <div class="demo-header">
+                <h3>01. XSS — Cross-Site Scripting</h3>
+                <span class="tag">ЭМУЛЯЦИЯ</span>
+            </div>
+            <div class="demo-body">
+                <label for="xssInput">Содержимое отзыва</label>
+                <textarea id="xssInput" placeholder="Например: <script>alert('XSS')</script>"></textarea>
+                <button onclick="simulateXSS()">Проверить</button>
+
+                <div class="result" id="xssResult">
+                    <div class="result-title">⚠ Обнаружена потенциальная XSS-нагрузка</div>
+                    <p id="xssText"></p>
+                    <p>
+                        В реальном уязвимом приложении небезопасный вывод такого
+                        содержимого мог бы привести к выполнению JavaScript в браузере.
+                    </p>
+                    <p><strong>Фактическое выполнение JavaScript в этом стенде отсутствует.</strong></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- IDOR -->
+        <div class="demo">
+            <div class="demo-header">
+                <h3>02. IDOR — нарушение контроля доступа</h3>
+                <span class="tag">ЭМУЛЯЦИЯ</span>
+            </div>
+            <div class="demo-body">
+                <label for="idorId">Идентификатор профиля</label>
+                <input id="idorId" type="number" value="2" min="1" max="3">
+                <button onclick="simulateIDOR()">Проверить доступ</button>
+
+                <div class="result" id="idorResult">
+                    <div class="result-title">⚠ Смоделировано нарушение контроля доступа</div>
+                    <p id="idorText"></p>
+                    <p>
+                        В реальном приложении отсутствие проверки полномочий при
+                        обращении к объекту по идентификатору могло бы привести
+                        к получению чужих данных.
+                    </p>
+                    <p><strong>Реального доступа к профилю другого пользователя здесь нет.</strong></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Directory Traversal -->
+        <div class="demo">
+            <div class="demo-header">
+                <h3>03. Directory Traversal — обход каталогов</h3>
+                <span class="tag">ЭМУЛЯЦИЯ</span>
+            </div>
+            <div class="demo-body">
+                <label for="pathInput">Имя или путь к документу</label>
+                <input id="pathInput" value="../../config.txt">
+                <button onclick="simulateTraversal()">Проверить путь</button>
+
+                <div class="result" id="traversalResult">
+                    <div class="result-title">⚠ Обнаружена потенциальная попытка обхода каталога</div>
+                    <p id="traversalText"></p>
+                    <p>
+                        В реальном приложении небезопасная обработка пути могла бы
+                        позволить обратиться к файлам за пределами разрешённого каталога.
+                    </p>
+                    <p><strong>Файловая система этого компьютера данным стендом не читается.</strong></p>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    CyberDev © 2026 · Учебный стенд · Все компании, лица и данные вымышлены
+</footer>
+
+<script>
+function showResult(id) {
+    document.getElementById(id).classList.add("visible");
+}
+
+function simulateXSS() {
+    const input = document.getElementById("xssInput").value;
+    const result = document.getElementById("xssResult");
+    const text = document.getElementById("xssText");
+
+    if (!input.trim()) {
+        result.classList.remove("visible");
+        return;
+    }
+
+    // Только анализ строки. Введённый HTML/JS никогда не вставляется в DOM как HTML.
+    const suspicious =
+        /<\s*script\b/i.test(input) ||
+        /javascript\s*:/i.test(input) ||
+        /on\w+\s*=/i.test(input);
+
+    if (suspicious) {
+        text.textContent = "Введённое значение: " + input;
+        result.classList.remove("safe");
+        showResult("xssResult");
+    } else {
+        text.textContent = "Опасных конструкций XSS в демонстрационной проверке не обнаружено.";
+        result.classList.add("safe");
+        showResult("xssResult");
+    }
+}
+
+function simulateIDOR() {
+    const id = document.getElementById("idorId").value;
+    const result = document.getElementById("idorResult");
+    const text = document.getElementById("idorText");
+
+    const profiles = {
+        1: "Иван Петров — CD-001 — Web-разработчик",
+        2: "Алексей Смирнов — CD-002 — системный администратор",
+        3: "Мария Орлова — CD-003 — менеджер проектов"
+    };
+
+    if (profiles[id]) {
+        text.textContent =
+            "Запрошен профиль №" + id + ". Демонстрационный результат: " +
+            profiles[id] + ".";
+        result.classList.remove("safe");
+    } else {
+        text.textContent = "Профиль с таким идентификатором отсутствует.";
+        result.classList.add("safe");
+    }
+
+    showResult("idorResult");
+}
+
+function simulateTraversal() {
+    const input = document.getElementById("pathInput").value;
+    const result = document.getElementById("traversalResult");
+    const text = document.getElementById("traversalText");
+
+    const suspicious =
+        input.includes("../") ||
+        input.includes("..\\") ||
+        input.includes("%2e%2e") ||
+        input.includes("%252e%252e");
+
+    if (suspicious) {
+        text.textContent =
+            "Проверяемый путь: " + input +
+            ". Обнаружена последовательность, характерная для Directory Traversal.";
+        result.classList.remove("safe");
+    } else {
+        text.textContent = "Подозрительных последовательностей в пути не обнаружено.";
+        result.classList.add("safe");
+    }
+
+    showResult("traversalResult");
+}
+</script>
+
+</body>
+</html>
+'''
+
+path = Path("/mnt/data/index.html")
+path.write_text(html, encoding="utf-8")
+print(f"Готово: {path}")
