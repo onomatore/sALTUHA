@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Профиль сотрудника №{{ emp_id }}</h1>
+<div class="notice {% if secure %}mode-safe{% else %}mode-vuln{% endif %}">
+    {% if secure %}
+        Доступ разрешён: профиль принадлежит вошедшему пользователю
+        (или у него роль admin).
+    {% else %}
+        <strong>Угроза №2 — IDOR.</strong> Страница открывает конфиденциальные
+        данные <em>любого</em> сотрудника по ID в адресе, проверка прав
+        отсутствует. Попробуйте открыть <code>/profile/2</code> или
+        <code>/profile/3</code>, не будучи администратором.
+    {% endif %}
+</div>
+
+<div class="card">
+    <div class="personal-data">
+        <div class="data-item"><span>ФИО</span>{{ emp.name }}</div>
+        <div class="data-item"><span>Должность</span>{{ emp.position }}</div>
+        <div class="data-item"><span>Табельный номер</span>{{ emp.tab_number }}</div>
+        <div class="data-item"><span>Телефон</span>{{ emp.phone }}</div>
+        <div class="data-item"><span>E-mail</span>{{ emp.email }}</div>
+        <div class="data-item"><span>Адрес</span>{{ emp.address }}</div>
+        <div class="data-item"><span>Заработная плата</span>{{ emp.salary }}</div>
+        <div class="data-item"><span>Паспортные данные</span>{{ emp.passport }}</div>
+        <div class="data-item"><span>Статус</span>{{ emp.status }}</div>
+    </div>
+</div>
+<a href="{{ url_for('index') }}">← Назад к списку</a>
+{% endblock %}

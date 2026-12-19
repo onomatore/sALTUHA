@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Кадровые документы</h1>
+<div class="notice {% if secure %}mode-safe{% else %}mode-vuln{% endif %}">
+    {% if secure %}
+        Защищённый режим: путь нормализуется, выход за пределы каталога
+        <code>documents/</code> блокируется.
+    {% else %}
+        <strong>Угроза №3 — Directory Traversal.</strong> Имя файла из
+        параметра <code>?file=</code> подставляется в путь без проверки.
+        Попробуйте скачать
+        <code>/download?file=../secret/admin_credentials.txt</code> —
+        файл лежит вне разрешённого каталога.
+    {% endif %}
+</div>
+<div class="card">
+    <ul>
+    {% for f in files %}
+        <li><a href="{{ url_for('download') }}?file={{ f }}">{{ f }}</a></li>
+    {% else %}
+        <li style="color:#64748b;">Каталог documents пуст.</li>
+    {% endfor %}
+    </ul>
+</div>
+{% endblock %}

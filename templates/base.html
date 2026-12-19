@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CyberDev — учебный HR-портал</title>
+<style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: Arial, Helvetica, sans-serif;
+           background: #0b1120; color: #e5e7eb; line-height: 1.6; }
+    header { position: sticky; top: 0; z-index: 10; background: #111827;
+             border-bottom: 1px solid #263244; }
+    nav { max-width: 1000px; margin: auto; padding: 16px 22px;
+          display: flex; align-items: center; justify-content: space-between; }
+    .logo { font-size: 22px; font-weight: 800; color: #60a5fa; letter-spacing: 1px; }
+    nav a { color: #cbd5e1; text-decoration: none; margin-left: 22px; font-size: 14px; }
+    nav a:hover { color: #60a5fa; }
+    main { max-width: 1000px; margin: auto; padding: 40px 22px; }
+    h1 { font-size: 34px; } h2 { font-size: 26px; }
+    .badge { display: inline-block; padding: 5px 10px; border: 1px solid #334155;
+             border-radius: 20px; color: #93c5fd; font-size: 12px; margin-bottom: 15px; }
+    .card { background: #111827; border: 1px solid #263244; border-radius: 14px;
+            padding: 24px; margin-bottom: 18px; }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .personal-data { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .data-item { background: #0b1220; border: 1px solid #263244; padding: 15px;
+                 border-radius: 9px; }
+    .data-item span { display: block; color: #64748b; font-size: 12px; }
+    label { display: block; color: #cbd5e1; font-size: 14px; margin-bottom: 7px; }
+    input, textarea { width: 100%; padding: 11px 12px; border: 1px solid #334155;
+                      border-radius: 7px; background: #0b1220; color: #e5e7eb; outline: none; }
+    textarea { min-height: 90px; resize: vertical; }
+    input:focus, textarea:focus { border-color: #60a5fa; }
+    button { margin-top: 12px; padding: 10px 16px; border: 0; border-radius: 7px;
+             background: #2563eb; color: white; cursor: pointer; font-weight: 600; }
+    button:hover { background: #1d4ed8; }
+    a.btn { display: inline-block; margin-top: 12px; padding: 10px 16px;
+            border-radius: 7px; background: #2563eb; color: white;
+            text-decoration: none; font-weight: 600; }
+    .notice { padding: 16px 20px; background: #0f172a; border: 1px solid #334155;
+              border-radius: 10px; color: #cbd5e1; margin-bottom: 20px; }
+    .mode-vuln { border-left: 4px solid #ef4444; }
+    .mode-safe { border-left: 4px solid #22c55e; }
+    .feedback-item { border-bottom: 1px solid #263244; padding: 12px 0; }
+    .feedback-item:last-child { border-bottom: 0; }
+    .feedback-item b { color: #93c5fd; }
+    footer { border-top: 1px solid #263244; text-align: center; color: #64748b;
+             padding: 30px 20px; font-size: 13px; }
+    code { background: #020617; padding: 2px 5px; border-radius: 4px; color: #93c5fd; }
+    @media (max-width: 800px) {
+        .grid { grid-template-columns: 1fr; }
+        .personal-data { grid-template-columns: 1fr; }
+    }
+</style>
+</head>
+<body>
+<header>
+    <nav>
+        <div class="logo">CYBERDEV</div>
+        <div>
+            <a href="{{ url_for('index') }}">Сотрудники</a>
+            <a href="{{ url_for('feedback') }}">Оставить отзыв</a>
+            <a href="{{ url_for('feedback_list') }}">Отзывы</a>
+            <a href="{{ url_for('documents') }}">Документы</a>
+        </div>
+    </nav>
+</header>
+<main>
+{% block content %}{% endblock %}
+</main>
+<footer>
+    CyberDev © 2026 · Учебный стенд · Все компании, лица и данные вымышлены ·
+    Режим: {% if secure %}<span style="color:#4ade80">защищённый (SECURE=1)</span>
+    {% else %}<span style="color:#f87171">уязвимый</span>{% endif %}
+</footer>
+</body>
+</html>

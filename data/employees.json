@@ -1,0 +1,38 @@
+{
+  "1": {
+    "name": "Иван Петров",
+    "position": "Web-разработчик",
+    "tab_number": "CD-001",
+    "phone": "+7 900 000-00-01",
+    "email": "ivan@cyberdev.local",
+    "address": "г. Москва, ул. Учебная, д. 10",
+    "salary": "85 000 руб.",
+    "passport": "45 12 № 345678",
+    "status": "Активный сотрудник",
+    "role": "employee"
+  },
+  "2": {
+    "name": "Алексей Смирнов",
+    "position": "Системный администратор",
+    "tab_number": "CD-002",
+    "phone": "+7 900 000-00-02",
+    "email": "alexey@cyberdev.local",
+    "address": "г. Москва, ул. Стажёрская, д. 5",
+    "salary": "110 000 руб.",
+    "passport": "45 14 № 223344",
+    "status": "Активный сотрудник",
+    "role": "admin"
+  },
+  "3": {
+    "name": "Мария Орлова",
+    "position": "Менеджер проектов",
+    "tab_number": "CD-003",
+    "phone": "+7 900 000-00-03",
+    "email": "maria@cyberdev.local",
+    "address": "г. Санкт-Петербург, пр. Мирный, д. 7",
+    "salary": "95 000 руб.",
+    "passport": "40 09 № 112233",
+    "status": "Отпуск",
+    "role": "employee"
+  }
+}

@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Оставить отзыв</h1>
+<div class="notice {% if secure %}mode-safe{% else %}mode-vuln{% endif %}">
+    {% if secure %}
+        Защищённый режим: HTML из отзыва санитизируется перед публикацией.
+    {% else %}
+        <strong>Угроза №1 — Stored XSS.</strong> Текст отзыва сохраняется и
+        публикуется без санитизации. Попробуйте отправить отзыв, например:
+        <code>&lt;script&gt;document.title = 'XSS '&amp;#39;выполнено'&lt;/script&gt;</code>
+    {% endif %}
+</div>
+<div class="card">
+    <form method="post">
+        <label for="author">Ваше имя</label>
+        <input id="author" name="author" value="Посетитель">
+        <label for="text" style="margin-top:12px;">Текст отзыва</label>
+        <textarea id="text" name="text" placeholder="Например: отличный портал!"></textarea>
+        <button type="submit">Опубликовать</button>
+    </form>
+</div>
+{% endblock %}

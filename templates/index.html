@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="badge">Учебный демонстрационный стенд</div>
+<h1>HR-портал компании CyberDev</h1>
+<p style="color:#94a3b8; max-width:700px;">
+    Приложение обрабатывает вымышленные данные, относящиеся к категории
+    конфиденциальных: персональные данные сотрудников, зарплатные сведения
+    и кадровые документы. Стенд намеренно содержит три угрозы ИБ —
+    их описание и исправления см. в README.md.
+</p>
+
+<div class="notice {% if secure %}mode-safe{% else %}mode-vuln{% endif %}">
+    {% if secure %}
+        <strong>Защищённый режим.</strong> XSS санитизируется, IDOR закрыт
+        проверкой прав, traversal — нормализацией пути.
+    {% else %}
+        <strong>Уязвимый режим (по умолчанию).</strong> Активны три угрозы:
+        Stored XSS, IDOR, Directory Traversal. Вы вошли как
+        <code>CD-001 Иван Петров</code> (роль: employee).
+    {% endif %}
+</div>
+
+<h2>Сотрудники</h2>
+<div class="grid">
+{% for id, emp in employees.items() %}
+    <div class="card">
+        <h3 style="margin-top:0;">{{ emp.name }}</h3>
+        <p style="color:#94a3b8;">{{ emp.position }}</p>
+        <p style="font-size:13px; color:#64748b;">Табельный номер: {{ emp.tab_number }}</p>
+        <a class="btn" href="{{ url_for('profile', emp_id=id) }}">Профиль</a>
+    </div>
+{% endfor %}
+</div>
+{% endblock %}

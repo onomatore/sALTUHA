@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Отзывы сотрудников</h1>
+<div class="notice {% if secure %}mode-safe{% else %}mode-vuln{% endif %}">
+    {% if secure %}
+        Защищённый режим: вывод экранируется, скрипт из отзыва не выполняется.
+    {% else %}
+        <strong>Угроза №1 — Stored XSS.</strong> Отзывы выводятся в DOM
+        «как есть» (<code>|safe</code>). Сохранённая в базе нагрузка
+        выполнится в браузере каждого, кто откроет эту страницу.
+    {% endif %}
+</div>
+<div class="card">
+    {% for item in items %}
+        <div class="feedback-item">
+            <b>{{ item.author }}</b> пишет:<br>
+            {% if secure %}{{ item.text }}{% else %}{{ item.text | safe }}{% endif %}
+        </div>
+    {% else %}
+        <p style="color:#64748b;">Отзывов пока нет.</p>
+    {% endfor %}
+</div>
+<a href="{{ url_for('feedback') }}">← Оставить свой отзыв</a>
+{% endblock %}
